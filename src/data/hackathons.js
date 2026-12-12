@@ -13,12 +13,8 @@
 //
 // The stats at the top of the page are computed from this list.
 //
-// TODO: apart from the 2026 entries, the descriptions are lorem ipsum and the
-// images are sample photos hot-linked from picsum.photos. Replace both with
-// real content before going live.
-
-const LOREM =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.";
+// TODO: the images below 2026 are still sample photos hot-linked from
+// picsum.photos. Replace them with real photos before going live.
 
 const samplePhotos = (project, ids) =>
   ids.map((id, i) => ({
@@ -128,7 +124,8 @@ export const hackathons = [
     project: "DUMBASS",
     awards: [],
     link: "https://github.com/Plajta/DUMBASS",
-    description: LOREM,
+    description:
+      "When the power goes, the mobile network usually goes with it, and a warning can't reach anyone. DUMBASS (Drones Utilizing Mobile Base And Signal Sharing) keeps people reachable anyway: phones form a Bluetooth Low Energy mesh, and drones carrying a mobile base carry the messages further, so an alert still reaches everyone in the affected area. We split the work in two: path planning that makes the drones cover as much ground as possible, and a mobile app that sends and receives the messages over BLE.",
     images: samplePhotos("DUMBASS", [11, 28, 62]),
   },
   {
@@ -138,7 +135,8 @@ export const hackathons = [
     projectNote: "original hackathon version",
     awards: [{ place: 1 }],
     link: "https://github.com/Plajta/sisyphus",
-    description: LOREM,
+    description:
+      "Sisyphus started life at this hackathon as a communicator for autistic children who can't get the words out when they need them. It is a physical device: a 3x3 grid of buttons, each bound to a word or a phrase, plus a colour sensor that reads printed tags, so a different sheet of labels gives the child a different set of sounds. A web admin sets those labels up. The prototype we showed at the hackathon lives on in sisyphus-legacy; the project has since grown into the open-source soundboard it is today.",
     images: samplePhotos("Sisyphus", [12, 29, 63]),
   },
   {
@@ -147,7 +145,8 @@ export const hackathons = [
     project: "Dranyk",
     awards: [{ place: 1 }],
     link: "https://github.com/Plajta/Dranyk",
-    description: LOREM,
+    description:
+      "Dranyk is a drone system for moving blood between hospitals in Pilsen, so that a sample no longer has to sit in traffic. We built the software behind it and designed how it would look: a layered map of the city (buildings, sidewalks, roads, railway lines and stations, bridges, platforms, waterways), from which we pulled out the rail-line and river corridors the drones fly along, clustered the train routes and kept the drones out of the sky above station platforms.",
     images: samplePhotos("Dranyk", [2, 20, 96]),
   },
   {
@@ -156,7 +155,8 @@ export const hackathons = [
     project: "Plajstik",
     awards: [{ place: 3 }],
     link: "https://github.com/Plajta/plajstik",
-    description: LOREM,
+    description:
+      "A mouse and a keyboard assume you have two hands. Plajstik is a joystick for people who don't, built so that movement, clicks and modifiers are all reachable with one. Everything about it is 3D-printed, from the gimbal housing and the stick base to the buttons and the D-pad, and a desktop configurator writes a JSON keymap to the stick over a serial port, so the whole control scheme can be remapped to whatever a person can manage.",
     images: samplePhotos("Plajstik", [3, 42, 9]),
   },
   {
@@ -165,7 +165,8 @@ export const hackathons = [
     project: "PPP",
     awards: [],
     link: "https://plajta.vesek.eu/",
-    description: LOREM,
+    description:
+      "The NKÚ Hackathon asks teams to do something with Czech open data, and PPP, the Plzeň Cup of Truth, does it with a dark sense of humour. We pooled a stack of datasets from the Czech Statistical Office and the national open data catalogue: the 2021 census, population movement, the number of schools, even the count of cattle and pigs. You pick any town on a map and the app works out what a nuclear strike on it would do to those numbers, or simply generates absurd facts about wherever you happen to be.",
     images: samplePhotos("PPP", [4, 8, 26]),
   },
   {
@@ -174,7 +175,8 @@ export const hackathons = [
     project: "MedHelper",
     awards: [],
     link: "https://github.com/Plajta/MedHelper",
-    description: LOREM,
+    description:
+      "MedHelper gives patients and their medical staff one place to talk. A patient scans a QR code, opens the app in the browser and messages the doctor or the nurse on shift, instead of waiting for someone to walk past the room. On the other side there is an admin view of the wards, the patients on them and the staff signed in. The backend, the QR login and both front ends were written at the CO-Hackathon at SPŠE in Pilsen.",
     images: samplePhotos("MedHelper", [13, 30, 64]),
   },
   {
@@ -183,7 +185,8 @@ export const hackathons = [
     project: "Cleavage and Ductile Fracture Detector",
     awards: [{ place: 1 }],
     link: "https://github.com/Plajta/DetektorLomu",
-    description: LOREM,
+    description:
+      "A cleavage fracture and a ductile one look alike until you know what to look for. We trained a model to tell them apart: after an SVM and two kinds of k-NN, a convolutional network won with 85% accuracy, helped along by data augmentation and early stopping. The repo keeps the dataset and the models, and a desktop app that runs the classifier on a new picture of a fracture and plots the result next to it.",
     images: samplePhotos("Cleavage and Ductile Fracture Detector", [14, 31, 65]),
   },
   {
@@ -192,7 +195,8 @@ export const hackathons = [
     project: "RobotControl",
     awards: [],
     link: "https://github.com/Plajta/RobotControl",
-    description: LOREM,
+    description:
+      "RobotControl, our entry for the Leuze Hackathon at the industrial sensor maker Leuze, is a control station that lives in a browser: the robot takes ArUco markers as its reference points, its camera picks them out of the picture and builds a map of the interesting ones, and all of it is streamed over a socket to a dashboard. The operator marks up that map, and the instructions travel back to the robot.",
     images: samplePhotos("RobotControl", [15, 32, 66]),
   },
   {
@@ -201,7 +205,8 @@ export const hackathons = [
     project: "Rhaetian Railway Rework",
     awards: [{ place: 4 }],
     link: "https://github.com/Plajta/RhaetianRailwayRework",
-    description: LOREM,
+    description:
+      "The CZ+CH Hackathon, organised by SIT Port, gave teams a Czech-Swiss task. Ours was the website of the Rhaetian Railway, the Alpine narrow-gauge network, and the goal was to make it usable for tourists: the translation fell back to English at random, the pages bounced visitors through a dozen subdomains, and the styling changed from page to page. We proposed a redesign in Figma, cut the number of pages down, added seat reservation and a mobile version, and built a clickable route diagram with a station map to go with it.",
     images: samplePhotos("Rhaetian Railway Rework", [5, 7, 36]),
   },
   {
@@ -210,7 +215,8 @@ export const hackathons = [
     project: "DomaNav",
     awards: [],
     link: "https://github.com/Plajta/DomaNav",
-    description: LOREM,
+    description:
+      "DomaNav is a home assistant for people whose sense of orientation has gone, the kind of person who can get lost in their own flat. Modules built on ESP32, ESP8266 and micro:bit watch the Wi-Fi access points around the home, work out which room the person is standing in and where they want to go, and the assistant speaks the way there. Python and ANSI C on hardware that was mostly old laptops we had lying around, and very much a proof of concept rather than a product.",
     images: samplePhotos("DomaNav", [16, 33, 67]),
   },
   {
@@ -219,7 +225,8 @@ export const hackathons = [
     project: "QRFronta",
     awards: [],
     link: "https://github.com/Plajta/QRFronta",
-    description: LOREM,
+    description:
+      "QRFronta turns a waiting room into a queue you can leave. You scan a QR code with your phone, join the queue and see your place in it and roughly when your turn will come, so you can sit anywhere you like or step out for a coffee. The staff side is a web admin where they call the next person and open and close queues, with a Redis-backed server pushing updates to every phone over WebSockets. Written at the December CO-Hackathon at SPŠE in Pilsen.",
     images: samplePhotos("QRFronta", [17, 34, 68]),
   },
   {
@@ -228,7 +235,8 @@ export const hackathons = [
     project: "Dronogeddon",
     awards: [{ place: 1 }],
     link: "https://github.com/Plajta/Dronogeddon",
-    description: LOREM,
+    description:
+      "Dronogeddon is a home security system that patrols on its own: a DJI Tello flies a route through the flat, and whenever its camera finds a face, a picture of it lands in the owner's inbox. Face detection runs on PyTorch, the flight path is planned with A*, and a desktop app built on CustomTkinter is the control panel. The project didn't stop at the hackathon either: it has since been developed further under the patronage of EUROSOFTWARE.",
     images: samplePhotos("Dronogeddon", [18, 35, 69]),
   },
   {
@@ -240,7 +248,8 @@ export const hackathons = [
       { place: 1, note: "audience vote" },
     ],
     link: "https://github.com/Plajta/TrenazerFakiru",
-    description: LOREM,
+    description:
+      "Software for training fakirs, built on the idea that you should be able to run a whole computer with a flute. The audio part listens through the microphone and follows the pitch with a fast Fourier transform, while the video part watches the player's wrist with MediaPipe and reads a sharp flick of it as a click. Together they turn a melody into a mouse and a keyboard, which is about as awkward to use as it sounds, and that is the point.",
     images: samplePhotos("Trenažer Fakírů", [6, 48, 20]),
   },
 ];
