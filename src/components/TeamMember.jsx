@@ -3,7 +3,7 @@ export default function TeamMember({ member }) {
   const { name, role, bio, photo } = member;
 
   return (
-    <article className="flex h-full flex-col items-center rounded-2xl border border-purple-500/20 bg-gray-900/50 px-6 pt-8 pb-7 text-center backdrop-blur-md">
+    <article className="flex h-full flex-col items-center rounded-2xl border border-purple-500/20 bg-gray-900/50 px-4 pt-8 pb-7 text-center backdrop-blur-md">
       <img
         src={photo}
         alt={`Photo of ${name}`}

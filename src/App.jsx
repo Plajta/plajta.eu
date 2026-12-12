@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import Navigation from "./components/Navigation";
 import Home from "./pages/Home";
+import Projects from "./pages/Projects";
 import PlajTime from "./pages/PlajTime";
 import Hackathons from "./pages/Hackathons";
 import Team from "./pages/Team";
@@ -30,6 +31,7 @@ export default function App() {
       <Navigation />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<Projects />} />
         <Route path="/plajtime" element={<PlajTime />} />
         <Route path="/hackathons" element={<Hackathons />} />
         <Route path="/team" element={<Team />} />

@@ -6,7 +6,7 @@ import PageContainer from "./PageContainer";
 import "@fontsource/syncopate/700.css";
 
 const PAGES = [
-  { to: "/plajtime", label: "PlajTime" },
+  { to: "/projects", label: "Projects" },
   { to: "/hackathons", label: "Hackathons" },
   { to: "/team", label: "The Team" },
 ];

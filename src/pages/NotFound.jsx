@@ -37,6 +37,14 @@ export default function NotFound() {
                   </li>
                   <li className="list-dash">
                     <Link
+                      to="/projects"
+                      className="text-white hover:text-purple-400 transition-colors"
+                    >
+                      Projects (/projects)
+                    </Link>
+                  </li>
+                  <li className="list-dash">
+                    <Link
                       to="/plajtime"
                       className="text-white hover:text-purple-400 transition-colors"
                     >

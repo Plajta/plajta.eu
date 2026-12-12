@@ -37,4 +37,10 @@ export const team = [
     bio: LOREM,
     photo: samplePhoto(669),
   },
+  {
+    name: "Martin Procházka",
+    role: "Web & Mobile Apps",
+    bio: LOREM,
+    photo: samplePhoto(1005),
+  },
 ];
