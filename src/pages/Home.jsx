@@ -76,8 +76,8 @@ export default function Home() {
               <Output>
                 <div className="text-pretty">
                   We work on open-source hardware, software, robotics and
-                  embedded systems. Whether for profit or for a humanitarian
-                  cause, we have our fingers in a lot of pies.
+                  embedded systems. Whether it's for profit or for a good
+                  cause, if the problem is interesting, we're in.
                 </div>
                 <AsciiTable
                   caption="Our projects"

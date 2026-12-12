@@ -53,6 +53,9 @@ function ProjectLink({ link }) {
 
 export default function HackathonCard({ hackathon, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
+  // The photos are added when the card is first opened, so a closed card
+  // downloads none of them. They then stay, so reopening the card is instant.
+  const [showPhotos, setShowPhotos] = useState(defaultOpen);
   const panelId = useId();
   const { event, project, projectNote, awards, link, description, images } =
     hackathon;
@@ -62,7 +65,10 @@ export default function HackathonCard({ hackathon, defaultOpen = false }) {
       <h3>
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            setOpen(!open);
+            setShowPhotos(true);
+          }}
           aria-expanded={open}
           aria-controls={panelId}
           className="flex w-full cursor-pointer items-start gap-4 rounded-2xl p-5 text-left sm:p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-400"
@@ -104,7 +110,9 @@ export default function HackathonCard({ hackathon, defaultOpen = false }) {
             </p>
             <ProjectLink link={link} />
           </div>
-          <Carousel images={images} label={`${project} photos`} />
+          {showPhotos && (
+            <Carousel images={images} label={`${project} photos`} />
+          )}
         </div>
       </Collapse>
     </article>

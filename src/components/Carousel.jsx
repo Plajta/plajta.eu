@@ -33,63 +33,69 @@ export default function Carousel({ images, label }) {
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-white/10 bg-black"
+      className="overflow-hidden rounded-xl border border-white/10 bg-black"
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
     >
-      <div
-        ref={trackRef}
-        onScroll={handleScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {images.map((image, i) => (
-          <img
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            loading="lazy"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${images.length}`}
-            className="aspect-video w-full shrink-0 snap-center object-cover"
-          />
-        ))}
+      <div className="relative">
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((image, i) => (
+            <img
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              loading="lazy"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${images.length}`}
+              className="aspect-video w-full shrink-0 snap-center object-cover"
+            />
+          ))}
+        </div>
+
+        {images.length > 1 && (
+          <>
+            <ArrowButton
+              onClick={() => goTo(index - 1)}
+              label="Previous photo"
+              className="left-3"
+            >
+              <ChevronLeft size={20} />
+            </ArrowButton>
+            <ArrowButton
+              onClick={() => goTo(index + 1)}
+              label="Next photo"
+              className="right-3"
+            >
+              <ChevronRight size={20} />
+            </ArrowButton>
+          </>
+        )}
       </div>
 
+      {/* The dots sit below the photo, not on it, so they never cover part of
+          it, such as an event photographer's watermark. */}
       {images.length > 1 && (
-        <>
-          <ArrowButton
-            onClick={() => goTo(index - 1)}
-            label="Previous photo"
-            className="left-3"
-          >
-            <ChevronLeft size={20} />
-          </ArrowButton>
-          <ArrowButton
-            onClick={() => goTo(index + 1)}
-            label="Next photo"
-            className="right-3"
-          >
-            <ChevronRight size={20} />
-          </ArrowButton>
-
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/50 px-3 py-2 backdrop-blur-sm">
-            {images.map((image, i) => (
-              <button
-                key={image.src}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Show photo ${i + 1}`}
-                aria-current={i === index}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  i === index
-                    ? "w-6 bg-purple-400"
-                    : "w-2 bg-white/50 hover:bg-white"
-                }`}
-              />
-            ))}
-          </div>
-        </>
+        <div className="flex justify-center gap-2 py-3">
+          {images.map((image, i) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Show photo ${i + 1}`}
+              aria-current={i === index}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                i === index
+                  ? "w-6 bg-purple-400"
+                  : "w-2 bg-white/50 hover:bg-white"
+              }`}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

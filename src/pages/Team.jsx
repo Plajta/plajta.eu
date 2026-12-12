@@ -1,6 +1,32 @@
 import Footer from "../components/Footer";
 import TeamMember from "../components/TeamMember";
-import { team } from "../data/team";
+import { collaborators, otherMembers, team } from "../data/team";
+
+// A full-width box in the style of the member cards: a heading, and the names
+// as plain text in centered rows (a name never breaks across two lines).
+function NameList({ id, title, names }) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="rounded-2xl border border-purple-500/20 bg-gray-900/50 px-6 py-8 text-center backdrop-blur-md sm:px-10 sm:py-10"
+    >
+      <h2 id={id} className="font-syncopate text-xl text-white sm:text-2xl">
+        {title}
+      </h2>
+      <ul className="mt-6 flex flex-wrap justify-center gap-x-10 gap-y-3">
+        {names.map((entry) => {
+          const { name, affiliation } = typeof entry === "string" ? { name: entry } : entry;
+          return (
+            <li key={name} className="whitespace-nowrap text-lg text-gray-200">
+              {name}
+              {affiliation && <span className="text-gray-500"> · {affiliation}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
 export default function Team() {
   return (
@@ -28,6 +54,11 @@ export default function Team() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-16 flex flex-col gap-6 sm:mt-20">
+            <NameList id="other-members" title="Other team members" names={otherMembers} />
+            <NameList id="collaborators" title="External collaborators" names={collaborators} />
+          </div>
         </div>
       </main>
       <Footer />

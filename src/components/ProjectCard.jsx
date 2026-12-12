@@ -8,7 +8,7 @@ const CARD =
 // A big card linking to a project, with its photo faded in the background.
 // A project without a link is coming soon: gray and not clickable.
 export default function ProjectCard({ project }) {
-  const { name, description, image, link, award } = project;
+  const { name, description, image, imagePosition, link, award } = project;
   const comingSoon = !link;
   const external = !comingSoon && !link.startsWith("/");
   const action = !external
@@ -17,19 +17,30 @@ export default function ProjectCard({ project }) {
       ? "View on GitHub"
       : "Visit website";
   const Arrow = external ? ArrowUpRight : ArrowRight;
+  // `image` and `imagePosition` are one value, or lists for several photos
+  const photos = [image].flat();
+  const positions = [imagePosition].flat();
 
   const content = (
     <>
       {/* The same shade over every photo, so different pictures look like a
-          set: dimmed and desaturated, fading to black under the text. */}
-      <img
-        src={image}
-        alt=""
-        loading="lazy"
-        className={`absolute inset-0 -z-10 h-full w-full object-cover brightness-75 saturate-[.85] transition-transform duration-700 ease-out ${
-          comingSoon ? "grayscale" : "group-hover:scale-105"
-        }`}
-      />
+          set: dimmed and desaturated, fading to black under the text.
+          Several photos sit side by side, each cropped to its own panel. */}
+      <div className="absolute inset-0 -z-10 flex gap-0.5 bg-black">
+        {photos.map((src, i) => (
+          <div key={src} className="relative flex-1 overflow-hidden">
+            <img
+              src={src}
+              alt=""
+              loading="lazy"
+              style={positions[i] ? { objectPosition: positions[i] } : undefined}
+              className={`absolute inset-0 h-full w-full object-cover brightness-75 saturate-[.85] transition-transform duration-700 ease-out ${
+                comingSoon ? "grayscale" : "group-hover:scale-105"
+              }`}
+            />
+          </div>
+        ))}
+      </div>
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/75 to-black/0"
