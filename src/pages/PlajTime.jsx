@@ -1,4 +1,7 @@
+import { useRef } from "react";
 import PageContainer from "../components/PageContainer";
+import Footer from "../components/Footer";
+import useSnapPaging from "../hooks/useSnapPaging";
 import {
   Zap,
   Cpu,
@@ -7,11 +10,16 @@ import {
   Layers,
   MousePointer2,
   Code2,
+  Rocket,
 } from "lucide-react";
 
 export default function PlajTime() {
+  // Smooth section-by-section scrolling between the snap-start sections below.
+  const pageRef = useRef(null);
+  useSnapPaging(pageRef);
+
   return (
-    <div className="bg-black text-gray-300 overflow-y-auto scroll-smooth h-screen snap-y snap-mandatory [@media(max-height:500px)]:h-auto [@media(max-height:500px)]:snap-none">
+    <div ref={pageRef} className="bg-black text-gray-300">
       {/* --- Hero Section --- */}
       <section
         id="plajtime"
@@ -217,9 +225,40 @@ export default function PlajTime() {
               </a>
             </div>
           </div>
-          <div className="absolute bottom-1 right-2">More coming soon</div>
         </PageContainer>
       </section>
+
+      {/* --- Coming Soon Section (shares the last screen with the footer) --- */}
+      <div className="flex min-h-screen flex-col snap-start">
+        <section className="relative w-full flex flex-1 flex-col items-center justify-center text-center bg-black">
+          <PageContainer>
+            <div className="max-w-4xl mx-auto">
+              <div className="inline-block p-3 bg-yellow-500/10 rounded-2xl border border-yellow-500/20 mb-6">
+                <Rocket className="text-yellow-400" size={32} />
+              </div>
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-8">
+                More Coming Soon
+              </h2>
+              <p className="text-xl text-gray-400 mb-12">
+                PlajTime is far from finished. New hardware revisions, fresh
+                firmware and a few surprises are already on our workbench.
+                Follow our progress and be the first to see what comes next.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <a
+                  href="https://www.linkedin.com/company/plajta"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-black px-10 py-4 rounded-full font-bold hover:bg-purple-400 transition-colors"
+                >
+                  Follow us on LinkedIn
+                </a>
+              </div>
+            </div>
+          </PageContainer>
+        </section>
+        <Footer />
+      </div>
     </div>
   );
 }

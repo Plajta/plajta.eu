@@ -1,73 +1,115 @@
-import { Link } from "react-router-dom";
-import TerminalCommand from "../components/TerminalCommand";
+import AsciiTable from "../components/AsciiTable";
+import Footer from "../components/Footer";
 import Terminal from "../components/Terminal";
+import TerminalCommand from "../components/TerminalCommand";
+import TerminalLink from "../components/TerminalLink";
+import { countAwards, hackathons, isWin } from "../data/hackathons";
+import { projects } from "../data/projects";
+
+const SITE = "plajta.eu";
+const GITHUB = "https://github.com/Plajta";
+const MUTED = "text-gray-500";
+
+const firstYear = Math.min(...hackathons.map((hackathon) => hackathon.year));
+const wins = countAwards(hackathons, isWin);
+
+// The text of a project's link: in full for the wide table, or short for the
+// narrow one. "/plajtime" -> "plajta.eu/plajtime" or "/plajtime";
+// "https://github.com/Plajta/sisyphus" -> "github.com/Plajta/sisyphus" or "GitHub".
+function linkCell(project, full) {
+  const { link } = project;
+  if (!link) return { text: "coming soon", className: MUTED };
+  if (link.startsWith("/")) return { text: full ? SITE + link : link, link };
+  const url = new URL(link);
+  if (full) return { text: (url.host + url.pathname).replace(/\/$/, ""), link };
+  return { text: url.host === "github.com" ? "GitHub" : url.host, link };
+}
+
+const nameColumn = {
+  title: "PROJECT",
+  cell: (project) => ({ text: project.name, className: project.link ? "text-white" : MUTED }),
+};
+const aboutColumn = {
+  title: "ABOUT",
+  cell: (project) => ({ text: project.tagline ?? "", className: project.link ? "" : MUTED }),
+};
+
+// Phones get the two narrow columns, wide screens the taglines and full links.
+const NARROW_COLUMNS = [nameColumn, { title: "LINK", cell: (project) => linkCell(project, false) }];
+const WIDE_COLUMNS = [nameColumn, aboutColumn, { title: "LINK", cell: (project) => linkCell(project, true) }];
+
+// The output of a command, with half an empty line after it.
+function Output({ children }) {
+  return <div className="mb-[0.5lh]">{children}</div>;
+}
+
+// "→ plajta.eu/team"
+function GoTo({ to, children }) {
+  return (
+    <div>
+      <span aria-hidden="true" className="text-purple-500/90">
+        →{" "}
+      </span>
+      <TerminalLink to={to}>{children}</TerminalLink>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <main>
-      <section
-        id="hero"
-        className="relative min-h-dvh min-w-dvw z-10 flex
-        flex-col items-center justify-center"
-      >
-        <Terminal title="Termuwu">
-          <TerminalCommand command="cat ./whoarewe.txt">
-            <div>
-              We're a student team that makes crazy ideas happen - in 48 hours
-              or less, be it hardware or software.
-            </div>
-          </TerminalCommand>
+    <div className="flex min-h-dvh flex-col">
+      <main className="flex flex-1 flex-col">
+        <section id="hero" className="relative z-10 flex flex-1 flex-col
+          items-center justify-center pt-24 pb-8">
+          <Terminal title="Terminal">
+            <TerminalCommand command="cat ./who_are_we.txt">
+              <Output>
+                <div className="text-pretty">
+                  We're a student team that makes crazy ideas happen, often in
+                  48 hours or less.
+                </div>
+                <GoTo to="/team">{SITE}/team</GoTo>
+              </Output>
+            </TerminalCommand>
 
-          <TerminalCommand command="cat ./whatwedo.txt">
-            <div>
-              Open-source hardware, software, robotics, embedded systems -
-              either for profit or humanitarian applications we have our fingers
-              in a lot of stuff
-              <ul className="list-inside space-y-1">
-                <li className="list-dash">
-                  <Link
-                    to="/plajtime"
-                    className="text-white hover:text-purple-400 transition-colors"
-                  >
-                    PlajTime
-                  </Link>{" "}
-                  - Stylish open-source smartwatch with a beautiful screen, and
-                  our most complicated project yet
-                </li>
-                <li className="list-dash">
-                  <a
-                    href="https://github.com/Plajta/sisyphus"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white hover:text-purple-400 transition-colors"
-                  >
-                    Sisyphus
-                  </a>{" "}
-                  - Accessibility soundboard built to order for a local school,
-                  could be broadly useful
-                </li>
-                <li className="list-dash">
-                  Prometheus - Smart pillbox built for maximum user ease of use
-                  and convenience, work deeply in progress
-                </li>
-                <li className="list-dash">
-                  And a bunch of hackathon projects! You can look them up on our{" "}
-                  <a
-                    href="https://github.com/Plajta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white hover:text-purple-400 transition-colors pt-1"
-                    aria-label="GitHub"
-                  >
-                    GitHub
-                  </a>
-                  .
-                </li>
-              </ul>
-            </div>
-          </TerminalCommand>
-        </Terminal>
-      </section>
-    </main>
+            <TerminalCommand command="cat ./what_we_do.txt">
+              <Output>
+                <div className="text-pretty">
+                  We work on open-source hardware, software, robotics and
+                  embedded systems. Whether it's for profit or for a good
+                  cause, if the problem is interesting, we're in.
+                </div>
+                <AsciiTable
+                  caption="Our projects"
+                  columns={NARROW_COLUMNS}
+                  rows={projects}
+                  className="my-[0.5lh] lg:hidden"
+                />
+                <AsciiTable
+                  caption="Our projects"
+                  columns={WIDE_COLUMNS}
+                  rows={projects}
+                  className="my-[0.5lh] hidden lg:block"
+                />
+                <GoTo to="/projects">{SITE}/projects</GoTo>
+              </Output>
+            </TerminalCommand>
+
+            <TerminalCommand command="cat ./hackathons.txt">
+              <Output>
+                <div className="text-pretty">
+                  We've competed in {hackathons.length} hackathons since{" "}
+                  {firstYear} and brought home {wins} {wins === 1 ? "win" : "wins"}.
+                  Most of what we built there is on our GitHub.
+                </div>
+                <GoTo to="/hackathons">{SITE}/hackathons</GoTo>
+                <GoTo to={GITHUB}>github.com/Plajta</GoTo>
+              </Output>
+            </TerminalCommand>
+          </Terminal>
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
 }
