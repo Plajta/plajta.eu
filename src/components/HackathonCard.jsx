@@ -51,6 +51,33 @@ function ProjectLink({ link }) {
   );
 }
 
+// A project split across several GitHub repositories, as one pill: the GitHub
+// logo, then a short link per repository, e.g. "App | Firmware | Server". The
+// logo is part of the first link, so hovering that link highlights it too.
+function RepoLinks({ repos }) {
+  return (
+    <div className="inline-flex w-fit max-w-full items-stretch rounded-full border border-purple-500/30 bg-purple-500/10 font-mono text-sm text-white">
+      {repos.map(({ label, url }, i) => (
+        <a
+          key={url}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`flex items-center gap-3 px-3 py-2.5 transition-colors first:rounded-l-full first:pl-5 last:rounded-r-full last:pr-5 hover:bg-purple-500/20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-400 ${
+            i > 0 ? "border-l border-purple-500/30" : ""
+          }`}
+        >
+          {i === 0 && (
+            <LogoGithub className="h-5 w-5 shrink-0" aria-hidden="true" />
+          )}
+          {label}
+          <span className="sr-only"> repository on GitHub</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export default function HackathonCard({ hackathon, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
   // The photos are added when the card is first opened, so a closed card
@@ -108,7 +135,11 @@ export default function HackathonCard({ hackathon, defaultOpen = false }) {
             <p className="text-base leading-relaxed text-gray-400">
               {description}
             </p>
-            <ProjectLink link={link} />
+            {Array.isArray(link) ? (
+              <RepoLinks repos={link} />
+            ) : (
+              <ProjectLink link={link} />
+            )}
           </div>
           {showPhotos && (
             <Carousel images={images} label={`${project} photos`} />

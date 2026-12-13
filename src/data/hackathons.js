@@ -6,7 +6,9 @@
 // awards: [] for no placement, otherwise any of
 //   { place: 1 | 2 | 3 | 4, note?: "audience vote" }
 //   { overall: true }  - winner of the whole hackathon
-// link:   project URL (GitHub or a website), or null if not available yet.
+// link:   project URL (GitHub or a website), or null if not available yet. A
+//         project split across several GitHub repositories gives a list of
+//         { label, url } instead, shown as one pill: "App | Firmware | ...".
 // projectNote (optional): short remark shown next to the project name.
 // images: carousel photos as { src, alt }. The carousel shows them at 16:9, so
 //         crop them to 16:9 and put them in public/hackathons/ as WebP.
@@ -87,10 +89,13 @@ export const hackathons = [
     event: "Aimtec Hackathon",
     project: "Prometheus",
     awards: [],
-    // https://github.com/Plajta/prometheus-fw once the repo is public.
-    link: null,
+    link: [
+      { label: "App", url: "https://github.com/Plajta/prometheus-app" },
+      { label: "Firmware", url: "https://github.com/Plajta/prometheus-fw" },
+      { label: "Server", url: "https://github.com/Plajta/prometheus-server" },
+    ],
     description:
-      "The Aimtec Hackathon gives teams 40 hours, mentors and a choice of challenges, and it's not just about code: hardware, graphic design and UX count too. We picked the challenge of helping people who take many pills a day never miss one. Our answer was Prometheus, a connected pill container, and the firmware that runs it.",
+      "The Aimtec Hackathon gives teams 40 hours, mentors and a choice of challenges, and it's not just about code: hardware, graphic design and UX count too. We picked the challenge of helping people who take many pills a day never miss one. Our answer was Prometheus, a connected pill container, with firmware for the device, a companion app and a server.",
     images: [
       {
         src: "/hackathons/aimtec-2026-group.webp",
@@ -119,7 +124,7 @@ export const hackathons = [
     ],
   },
   {
-    year: 2025,
+    year: 2026,
     event: "Mobility Hackathon",
     project: "DUMBASS",
     awards: [],
