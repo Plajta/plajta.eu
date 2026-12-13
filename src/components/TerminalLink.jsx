@@ -1,13 +1,15 @@
 import { Link } from "react-router-dom";
 
+// Blue and underlined, the way people expect a link to look: no other terminal
+// text is blue, so links stand out from it at a glance, on touch screens too,
+// where nothing changes on hover.
 const LINK_STYLE =
-  "rounded-sm text-white underline decoration-purple-500/60 underline-offset-4 " +
-  "transition-colors hover:text-purple-400 hover:decoration-purple-400 " +
+  "rounded-sm text-sky-400 underline decoration-sky-400 decoration-2 underline-offset-4 " +
+  "transition-colors hover:text-sky-300 hover:decoration-sky-300 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400";
 
 // A link in terminal text. `to` is a page of this site ("/team") or an
-// external URL, which opens in a new tab. It is underlined so it reads as a
-// link on touch screens too, where nothing changes on hover.
+// external URL, which opens in a new tab.
 export default function TerminalLink({ to, children }) {
   if (to.startsWith("/")) {
     return (

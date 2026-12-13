@@ -4,6 +4,7 @@ import Terminal from "../components/Terminal";
 import TerminalCommand from "../components/TerminalCommand";
 import TerminalLink from "../components/TerminalLink";
 import { countAwards, hackathons, isWin } from "../data/hackathons";
+import { press } from "../data/press";
 import { projects } from "../data/projects";
 
 const SITE = "plajta.eu";
@@ -12,6 +13,14 @@ const MUTED = "text-gray-500";
 
 const firstYear = Math.min(...hackathons.map((hackathon) => hackathon.year));
 const wins = countAwards(hackathons, isWin);
+
+// "2026-04-26" -> "Apr 2026"
+const monthYear = (date) =>
+  new Date(date).toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 // The text of a project's link: in full for the wide table, or short for the
 // narrow one. "/plajtime" -> "plajta.eu/plajtime" or "/plajtime";
@@ -43,10 +52,11 @@ function Output({ children }) {
   return <div className="mb-[0.5lh]">{children}</div>;
 }
 
-// "→ plajta.eu/team"
+// "→ plajta.eu/team". A long link, like a headline, wraps without leaving a
+// lone word on its last line.
 function GoTo({ to, children }) {
   return (
-    <div>
+    <div className="text-pretty">
       <span aria-hidden="true" className="text-purple-500/90">
         →{" "}
       </span>
@@ -104,6 +114,25 @@ export default function Home() {
                 </div>
                 <GoTo to="/hackathons">{SITE}/hackathons</GoTo>
                 <GoTo to={GITHUB}>github.com/Plajta</GoTo>
+              </Output>
+            </TerminalCommand>
+
+            <TerminalCommand command="cat ./press.txt">
+              <Output>
+                <ul>
+                  {press.map((article) => (
+                    <li key={article.url} className="mb-[0.5lh] last:mb-0">
+                      <div className="text-pretty">
+                        <span className="text-white">{article.outlet}</span>{" "}
+                        <span className={MUTED}>({monthYear(article.date)})</span>{" "}
+                        on {article.about}:
+                      </div>
+                      <GoTo to={article.url}>
+                        <span lang={article.lang}>{article.title}</span>
+                      </GoTo>
+                    </li>
+                  ))}
+                </ul>
               </Output>
             </TerminalCommand>
           </Terminal>
