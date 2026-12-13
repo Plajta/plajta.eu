@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Hourglass } from "lucide-react";
+import { pressAbout } from "../data/press";
 import PlaceStamp from "./PlaceStamp";
+import PressLinks from "./PressLinks";
 
 const CARD =
   "group relative isolate flex h-96 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-gray-900 p-6 sm:h-[28rem] sm:p-8";
@@ -88,22 +90,35 @@ export default function ProjectCard({ project }) {
   const focus =
     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-400";
 
-  if (comingSoon) return <div className={CARD}>{content}</div>;
-  if (external) {
-    return (
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${CARD} ${focus}`}
-      >
-        {content}
-      </a>
-    );
-  }
-  return (
+  const card = comingSoon ? (
+    <div className={CARD}>{content}</div>
+  ) : external ? (
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${CARD} ${focus}`}
+    >
+      {content}
+    </a>
+  ) : (
     <Link to={link} className={`${CARD} ${focus}`}>
       {content}
     </Link>
+  );
+
+  // Articles about the project get a pill in the card's top corner. It is laid
+  // over the card instead of put inside it, as a link can't contain a link.
+  const articles = pressAbout(name);
+  if (articles.length === 0) return card;
+  return (
+    <div className="relative">
+      {card}
+      <PressLinks
+        articles={articles}
+        overlay
+        className="absolute top-6 right-6 z-10 justify-end sm:top-8 sm:right-8"
+      />
+    </div>
   );
 }
